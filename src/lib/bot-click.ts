@@ -2,7 +2,7 @@
 // network never counts it as our click, when the request:
 //   - is a HEAD request (a link checker or crawler probing the link; no browser follows a link with HEAD),
 //   - sends no User-Agent (no browser does), or names itself a crawler, script, headless browser or link-preview bot,
-//   - sends no Accept-Language (every mainstream browser does; scripts that borrow a browser UA usually do not).
+// A missing Accept-Language is NOT a reason (2026-12-03: no real person is untagged; it only marks suspectClick).
 // The visitor is NEVER refused: an untagged click still reaches the shop, so a person this misjudges loses us the
 // commission and nothing else (owner, 2026-11-30: stop bot clicks reaching Impact, EPN, Awin and Amazon).
 // Not used as a signal on purpose: Sec-Fetch-* (iOS before 16.4 and some in-app browsers leave it out) and Sec-Fetch-Site
@@ -18,7 +18,7 @@ export function looksLikeBot(headers: Headers): boolean {
   return !ua || BOT_UA.test(ua);
 }
 
-export type UntagReason = "head" | "no-user-agent" | "bot-user-agent" | "no-accept-language";
+export type UntagReason = "head" | "no-user-agent" | "bot-user-agent";
 
 /** Why this request's link goes out untagged, or null for a click that keeps its affiliate tag. */
 export function untagReason(req: { method?: string; headers: Headers }): UntagReason | null {
@@ -26,7 +26,6 @@ export function untagReason(req: { method?: string; headers: Headers }): UntagRe
   const ua = req.headers.get("user-agent") ?? "";
   if (!ua) return "no-user-agent";
   if (BOT_UA.test(ua)) return "bot-user-agent";
-  if (!req.headers.get("accept-language")) return "no-accept-language";
   return null;
 }
 

@@ -28,7 +28,7 @@ export function GET(req: Request) {
   const pid = Number(u.searchParams.get("p")) || null;
   const page = (u.searchParams.get("from") ?? "").slice(0, 40) || null;
   const market = (u.searchParams.get("m") ?? "").slice(0, 4) || null;
-  // A bot (HEAD, no User-Agent, a crawler UA, no Accept-Language) reaches the shop untagged: the affiliate network never counts it (lib/bot-click.ts).
+  // A bot (HEAD, no User-Agent, a crawler UA) reaches the shop untagged: the affiliate network never counts it (lib/bot-click.ts).
   const why = untagReason(req);
   logClickVerdict("go", why, host);
   const res = NextResponse.redirect(why ? stripAffiliateParams(dest) : tagged(dest, subId(market, page, pid)), 302);

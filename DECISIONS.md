@@ -155,3 +155,10 @@ Never a 403: a person this misjudges still reaches the shop and costs us only th
 owner chose it). Still tagged, on purpose: a missing Sec-Fetch-* (iOS before 16.4, in-app browsers) and a Sec-Fetch-Site of `none` or `cross-site`
 (a pasted link, Discord, an email). Not done here: eBay, Amazon and Awin links that sit directly in a page's HTML on sites without a redirect for them
 (see the pull request).
+
+## 2026-12-03: A missing Accept-Language keeps the tag again
+
+The 2026-11-30 entry above untagged a click with no Accept-Language. The sister sites dropped that rule when they took the rest of the bot
+change on 2026-12-03 (tcgcompare #291 and its twins: "no real person is untagged", the owner's 2026-11-22 rule), so this engine drops it
+too. HEAD, an empty User-Agent and a declared crawler still go out untagged, and a listing URL's own EPN or Amazon tag is still stripped for
+them. A missing Accept-Language now only marks `suspectClick` (left out of the server-side click log), as before 2026-11-30.

@@ -46,10 +46,10 @@ test("named crawlers, scripts, preview bots and headless browsers go out untagge
   assert.equal(untagReason(req(new Headers({ "accept-language": "en", "sec-fetch-mode": "navigate" }))), "no-user-agent");
 });
 
-test("owner, 2026-11-30: HEAD and a missing Accept-Language go out untagged (the visitor still reaches the shop)", () => {
+test("HEAD goes out untagged; a missing Accept-Language keeps the tag (2026-12-03: no real person untagged)", () => {
   assert.equal(untagReason(req(person(CHROME), "HEAD")), "head");
-  assert.equal(untagReason(req(new Headers({ "user-agent": CHROME, "sec-fetch-mode": "navigate" }))), "no-accept-language");
-  assert.equal(untagReason(req(new Headers({ "user-agent": OLD_IPHONE }))), "no-accept-language");
+  assert.equal(untagReason(req(new Headers({ "user-agent": CHROME, "sec-fetch-mode": "navigate" }))), null);
+  assert.equal(untagReason(req(new Headers({ "user-agent": OLD_IPHONE }))), null);
 });
 
 test("a missing Sec-Fetch-*, or a link opened from Discord, an email or a pasted URL, still keeps the tag", () => {
@@ -86,7 +86,9 @@ test("/go: a person is sent on through our campaign, a bot to the plain page, ne
   assert.equal(ok.status, 302);
   assert.match(ok.headers.get("location")!, /campid=5339155912/);
   assert.match(ok.headers.get("x-robots-tag")!, /noindex, nofollow/);
-  for (const h of [{ ...human, "user-agent": "curl/8.7.1" }, { ...human, "user-agent": "" }, { "user-agent": CHROME }]) {
+  // A browser UA with no Accept-Language keeps the tag (2026-12-03); a crawler UA or an empty one does not.
+  assert.match(GET(new Request(goUrl(EBAY), { headers: { "user-agent": CHROME } })).headers.get("location")!, /campid=5339155912/);
+  for (const h of [{ ...human, "user-agent": "curl/8.7.1" }, { ...human, "user-agent": "" }]) {
     const r = GET(new Request(goUrl(EBAY), { headers: h }));
     assert.equal(r.status, 302);
     assert.doesNotMatch(r.headers.get("location")!, /campid|mkevt|customid/);

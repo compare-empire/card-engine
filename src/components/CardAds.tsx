@@ -110,7 +110,7 @@ export function EbayCardStrip({ ads, page, title, query }: { ads: Pick<CardAds, 
       tagline={`Cheapest live Buy It Now${tileMarket !== market ? " on eBay US" : ""} · checked today`}
       accent={accent}
       seeAll={{ href: goHref({ url: ebaySearchUrl(query, searchMarket), source: "ebay", market: searchMarket }, undefined, `${page}-ebay-strip-all`), label: "Shop eBay" }}
-      disclosure={`Sponsored. As an eBay Partner, ${SITE.name} may earn a commission from qualifying purchases, at no cost to you.`}
+      disclosure={`Ad. As an eBay Partner, ${SITE.name} may earn a commission from qualifying purchases, at no cost to you.`}
     >
       {tiles.map((t) => (
         <Tile
@@ -140,7 +140,7 @@ export function TcgplayerCardStrip({ ads, page, title, searchUrl }: { ads: Pick<
       tagline={tagline}
       accent={accent}
       seeAll={{ href: goHref({ url: searchUrl, source: "tcgplayer", market: "US" }, undefined, `${page}-tcg-strip-all`), label: "Shop TCGplayer" }}
-      disclosure={`Sponsored. ${SITE.name} may earn a commission from TCGplayer purchases made through these links, at no cost to you.`}
+      disclosure={`Ad. ${SITE.name} may earn a commission from TCGplayer purchases made through these links, at no cost to you.`}
     >
       {tiles.map((t) => (
         <Tile key={t.id} t={t} accent={accent} href={goHref({ url: t.url, source: "tcgplayer", market: "US" }, t.id, `${page}-tcg-strip`)} sub="TCGplayer market" />
@@ -211,7 +211,7 @@ export function CompactCardAds({ ads, page, ebayQuery, tcgplayerUrl, limit = 10 
   const searchMarket = (EBAY_SEARCH_MARKETS as readonly string[]).includes(market) ? (market as (typeof EBAY_SEARCH_MARKETS)[number]) : "US";
   const tag = `${page}-mini`;
   return (
-    <aside data-ad aria-label="Sponsored listings on eBay and TCGplayer" className="grid gap-2 rounded-lg border border-ink-700 bg-ink-900/60 p-2 lg:grid-cols-2">
+    <aside data-ad aria-label="Ad: listings on eBay and TCGplayer" className="grid gap-2 rounded-lg border border-ink-700 bg-ink-900/60 p-2 lg:grid-cols-2">
       {showEbay && (
         <MiniRow
           brand={<EbayWord className="text-base" />}
@@ -234,7 +234,7 @@ export function CompactCardAds({ ads, page, ebayQuery, tcgplayerUrl, limit = 10 
       )}
       <p className="flex items-center gap-2 text-[10px] leading-tight text-muted lg:col-span-2">
         <AdLabel />
-        <span>Sponsored: {SITE.name} may earn a commission from eBay and TCGplayer purchases, at no cost to you.{ebayMarket !== market && showEbay ? " eBay tiles from eBay US." : ""}{market !== "US" && showTcg ? " TCGplayer prices in US$." : ""}</span>
+        <span>Ad: {SITE.name} may earn a commission from eBay and TCGplayer purchases, at no cost to you.{ebayMarket !== market && showEbay ? " eBay tiles from eBay US." : ""}{market !== "US" && showTcg ? " TCGplayer prices in US$." : ""}</span>
       </p>
     </aside>
   );

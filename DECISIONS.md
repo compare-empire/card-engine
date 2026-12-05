@@ -162,3 +162,7 @@ The 2026-11-30 entry above untagged a click with no Accept-Language. The sister 
 change on 2026-12-03 (tcgcompare #291 and its twins: "no real person is untagged", the owner's 2026-11-22 rule), so this engine drops it
 too. HEAD, an empty User-Agent and a declared crawler still go out untagged, and a listing URL's own EPN or Amazon tag is still stripped for
 them. A missing Accept-Language now only marks `suspectClick` (left out of the server-side click log), as before 2026-11-30.
+
+## Paid rows blend in as ordinary price rows at the top — 2026-12-05
+
+2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The price table's eBay, TCGplayer and Amazon rows are drawn exactly like a store row (no pinned tint or size), and the "Sponsored" strip labels under the price tables and kit pages are now "Ad" (`CardAds.tsx`, `KitAds.tsx`). Every site in `sites/` runs the same engine.
